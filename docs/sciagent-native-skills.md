@@ -6,7 +6,9 @@
 每个入口为 `.agents/skills/<名称>/SKILL.md`，包含 YAML `name` 和 `description`、课题适用边界、上游文档加载方法、依赖检查和结果报告要求。它们不是仅有索引的占位文件，实际工作流通过相对路径按需加载上游完整正文。
 
 上游仍由 Git 子模块 `.sciagent-skills` 管理，固定提交为
-`55c1bd3e863d11bf5a853d24bcdda10c88e6eddf`。本次不修改子模块内容、AGENTS.md 或原有 Skill。
+`55c1bd3e863d11bf5a853d24bcdda10c88e6eddf`。原地址 `jaechang-hits/SciAgent-Skills` 在核验时返回 404，因此改从 [Bio-LiHe 的分叉仓库](https://github.com/Bio-LiHe/SciAgent-Skills/tree/55c1bd3e863d11bf5a853d24bcdda10c88e6eddf) 获取相同提交。请保留项目固定的提交，不要用分叉仓库的最新版本覆盖它。
+
+该提交的 `registry.yaml` 收录 212 项，均可按路径读取。下表中的 10 项另有 Codex 原生入口。使用临时 `CODEX_HOME` 从项目根目录调用 Codex CLI 0.172.0-alpha.2 的 `skills/list` 时，10 项均返回 `scope=repo`、`enabled=true`，扫描无报错。此结果仅适用于该项目扫描，无法说明其他会话已刷新或分析依赖已安装。
 
 ## Codex 规范依据
 
@@ -39,15 +41,18 @@
 
 上游正文引用均采用 `../../../.sciagent-skills/skills/.../SKILL.md`，相对于**包装文件所在目录**解析。上游正文引用的附属资源则相对于**上游文档目录**解析。包装要求先读取全文，不直接把文档中的演示代码或人体示例用于植物/真菌课题。
 
-新克隆项目后，先在项目根执行：
+新克隆项目或从旧地址切换后，在项目根执行以下命令。第一条同步已有子模块的本地地址，第二条检出项目固定的提交。最后两条用于核对提交和注册表，注册表检查需要 Python 和 PyYAML。
 
 ```bash
-git submodule update --init --recursive
+git submodule sync -- .sciagent-skills
+git submodule update --init --checkout -- .sciagent-skills
+git submodule status -- .sciagent-skills
+python .sciagent-skills/scripts/validate_registry.py
 ```
 
 如果子模块缺失，入口本身可能仍被发现，但其上游工作流无法使用；必须报告缺失，不得将其视作完整可用。
 
-## 本次验证及限制（2026-11-02）
+## 历史验证记录（2026-11-02，当前扫描结果见文首）
 
 - 10/10 包装文件均可读取，frontmatter 名称正确、描述非空且少于 1024 字符。
 - 10/10 上游相对路径均实际解析到当前子模块中的非空完整 SKILL.md，且与 registry 条目及上游 frontmatter 名称一致。

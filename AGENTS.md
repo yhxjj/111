@@ -1,11 +1,11 @@
 # Scientific Skills (SciAgent-Skills)
 
-This project uses [SciAgent-Skills](https://github.com/jaechang-hits/SciAgent-Skills) — 197 life sciences skills for AI coding agents.
+This project uses [SciAgent-Skills by jaechang-hits](https://github.com/Bio-LiHe/SciAgent-Skills/tree/55c1bd3e863d11bf5a853d24bcdda10c88e6eddf) from a GitHub fork. The pinned registry contains 212 skills, including 10 with project-level Codex entries. See [setup and verification](docs/sciagent-native-skills.md) if the registry is missing.
 
 ## How to use
 
 1. **Discover skills**: Read `.sciagent-skills/registry.yaml`. Each entry has a `description` field — match it to the current task.
-2. **Load a skill**: Read the file at the entry's `path`, prefixed with `.sciagent-skills/`. For example, if `path` is `skills/genomics-bioinformatics/scanpy-scrna-seq/SKILL.md`, read `.sciagent-skills/skills/genomics-bioinformatics/scanpy-scrna-seq/SKILL.md`.
+2. **Load a skill**: Read the file at the entry's `path`, prefixed with `.sciagent-skills/`. For example, the path for `scanpy-scrna-seq` is `.sciagent-skills/skills/genomics-bioinformatics/single-cell/scanpy-scrna-seq/SKILL.md`.
 3. **Follow the skill**: The SKILL.md contains runnable code examples, key parameters, troubleshooting, and best practices. Use them to guide your implementation.
 
 ## Skill types
