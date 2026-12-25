@@ -1,0 +1,8 @@
+-r ../thesis-omics/requirements.in
+pyopenms
+matchms
+pyteomics
+lxml
+rdkit
+requests
+PyYAML

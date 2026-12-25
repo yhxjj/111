@@ -20,3 +20,7 @@ This project uses [SciAgent-Skills by jaechang-hits](https://github.com/Bio-LiHe
 - You do NOT need to read the full registry upfront. Search or scan it when a scientific computing task comes up.
 - Skills are independent — no inter-skill dependencies.
 - Each skill lists its own Python package prerequisites in the Prerequisites section.
+
+## Metabolomics
+
+For metabolomics tasks, use `.venv-metabolomics/bin/python` from this repository. If the environment or registry is missing, follow the [setup and checks](environment/metabolomics/README.md) and run `bash environment/metabolomics/setup.sh` when installation is authorized. Keep original data read-only and write outputs separately. Check compound identifiers, reference spectra and pathway backgrounds for the actual dataset.
